@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle Playground · ASDAT</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><b><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M1 7 12 1v6L1 13zm0 10L29 1v6L1 23zm6 6 22-12v6L7 29zm11 1 11-3v7z"/></svg> ASDAT <span>/</span> Rattle</b><a href="https://github.com/asdat/awesome-rattle">All projects ↗</a></nav></header>
+<main>
+<p class="label">INTERACTIVE LAB &nbsp; / &nbsp; 01</p>
+<h1>Rattle Playground</h1>
+<p>Edit a contract and check every input in the supported range.</p>
+<div class="tools">
+<label>Example <select id="example"><option>Half an even number</option><option>Partial refund</option><option>Broken recipe</option><option>Coin overflow</option></select></label>
+<button id="reset">Reset</button><button id="download">Download .rt</button>
+<button id="run">▶ &nbsp; Check inputs</button>
+</div>
+<section>
+<div class="editor"><div class="top">main.rt <span>⌘ / Ctrl + Enter</span></div>
+<div class="code"><pre id="lines" aria-hidden="true"></pre><textarea aria-label="Rattle source" id="src" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea></div>
+<div class="symbols">Insert <button>≡</button><button>≤</button><button>≥</button></div></div>
+<aside aria-live="polite"><div class="top">Input check <span>Local</span></div>
+<div class="report"><h2 id="status"></h2><p id="reason"></p>
+<div id="bars" aria-hidden="true"></div><dl id="numbers"></dl></div></aside>
+</section>
+<p class="note">This browser interpreter checks a small subset of Rattle. It does not run the native compiler or AnTT.</p>
+<details><summary>Supported syntax and limits</summary>
+<p>One arithmetic function with one u8 or u16 parameter, or two u8 parameters. Use the same type for the result. Add an optional requires clause and one ensures clause. Compare expressions using ≡, ≤, ≥, &lt; or &gt;.</p>
+<p>The body supports +, − (typed as -), *, /, %, and parentheses. Operations must fit the declared type. Contracts use natural numbers with subtraction floored at zero. Division rounds down. Checks stop at the first failure. The chart groups ordered input tuples into 64 equal buckets and shows the fraction that passed in each.</p>
+</details>
+<footer><a href="https://github.com/asdat/rattle-playground">Source on GitHub ↗</a><a href="https://github.com/anthropics/rattle">Language guide ↗</a></footer>
+</main><script type="module" src="app.mjs"></script></html>
